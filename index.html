@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harki Social Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050505;
+            --gold: #d4af37;
+            --snap: #FFFC00;
+            --tiktok: #00f2ea;
+            --insta: #e1306c;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* لیدی جووڵاوی ناوی Harki */
+        .harki-header {
+            font-size: 60px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-top: 40px;
+            background: linear-gradient(90deg, #ff0000, #ffea00, #00ff00, #00ffff, #ff00ff, #ff0000);
+            background-size: 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: move-led 4s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+        }
+
+        /* ستایڵی لینکەکان */
+        .links-container {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 50px;
+        }
+
+        .link-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            padding: 18px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* لایتی دەوری هەر بەشێک */
+        .link-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 15px;
+            padding: 2px;
+            background: linear-gradient(90deg, #ff0000, #00ff00, #00ffff, #ff00ff, #ff0000);
+            background-size: 400%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: move-led 3s linear infinite;
+        }
+
+        .link-card i {
+            font-size: 28px;
+            margin-left: 15px;
+        }
+
+        /* ڕەنگی تایبەت بۆ هەر ئایکۆنێک */
+        .snap-btn i { color: var(--snap); }
+        .tiktok-btn i { color: var(--tiktok); }
+        .insta-btn i { color: var(--insta); }
+
+        .link-card:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes move-led {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .footer-text {
+            margin-top: auto;
+            color: #444;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="harki-header">HARKI</div>
+
+    <div class="links-container">
+        
+        <a href="https://snapchat.com/t/NFC00ACp" class="link-card snap-btn">
+            <span>SNAPCHAT</span>
+            <i class="fab fa-snapchat"></i>
+        </a>
+
+        <a href="https://www.tiktok.com/@zryan_kabir_harki" class="link-card tiktok-btn">
+            <span>TIKTOK</span>
+            <i class="fab fa-tiktok"></i>
+        </a>
+
+        <a href="https://www.instagram.com/zryan_meer_kabir" class="link-card insta-btn">
+            <span>INSTAGRAM</span>
+            <i class="fab fa-instagram"></i>
+        </a>
+
+    </div>
+
+    <div class="footer-text">DESIGNED FOR HARKI PHONE</div>
+
+</body>
+</html>
